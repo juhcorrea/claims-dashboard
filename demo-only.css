@@ -1,0 +1,18 @@
+
+#openImports, #emptyImport, #importDialog { display: none !important; }
+.public-demo-notice { display: block !important; }
+#demoPreview {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--paper);
+  font-size: 11px; font-weight: 650; max-width: 100%;
+}
+#demoPreview select {
+  height: 35px; width: auto; min-width: 0; max-width: 196px; padding: 0 3px;
+  border: 0; color: var(--ink); background: var(--paper); font: inherit; font-weight: 500; cursor: pointer;
+}
+#demoPreview:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media print { #demoPreview { display: none !important; } }
+
+.product-lockup strong span {background:#2bc6aa}
+.brand-logo img {width:100%;height:100%;object-fit:contain}
+.portfolio-cover-copy > h2 {font-size:clamp(20px,2.6vw,39px);overflow-wrap:anywhere}

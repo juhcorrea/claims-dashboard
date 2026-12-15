@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Claims | Gestão de Ressarcimentos · Demonstração",
+  "short_name": "Claims · Demo",
+  "description": "Demonstração com dados fictícios. Exemplos de gestão de ressarcimentos.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F6F3",
+  "theme_color": "#21566A",
+  "icons": [
+    {
+      "src": "assets/claims-icon.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}

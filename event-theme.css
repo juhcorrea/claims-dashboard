@@ -1,0 +1,116 @@
+.holiday-overlay,.holiday-banner{display:none}
+.claims-midnight,.claims-ascent{display:none}
+@media screen and (min-width:900px){
+  .claims-midnight{flex:1 1 0;display:flex;justify-content:space-evenly;overflow:hidden;min-width:0;
+    height:58px;margin-block:-9px;pointer-events:none}
+  .claims-midnight svg{height:100%;width:33%;max-width:166px;flex-shrink:0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .claims-ascent,.claims-bloom,.claims-streamers,.claims-embers{
+    animation-duration:5.1s;animation-delay:var(--burst-delay);animation-iteration-count:infinite;
+    transform-origin:0 0;transform-box:view-box}
+  .claims-ascent{display:block;stroke-dasharray:14 120;animation-name:claimsRise}
+  .claims-bloom{animation-name:claimsBloom}
+  .claims-streamers{animation-name:claimsTrails}
+  .claims-embers{animation-name:claimsEmbers}
+}
+@keyframes claimsRise{
+  0%{opacity:0;stroke-dashoffset:16}
+  1%{opacity:.5;stroke-dashoffset:4}
+  13%{opacity:1;stroke-dashoffset:-97}
+  14%,100%{opacity:0;stroke-dashoffset:-101}
+}
+@keyframes claimsBloom{
+  0%,12%,100%{transform:scale(.06);opacity:0}
+  14%{transform:scale(.13);opacity:1}
+  23%{transform:scale(.78);opacity:1}
+  36%{transform:translateY(3px) scale(1);opacity:1}
+  51%{transform:translateY(9px) scale(1.07);opacity:.84}
+  69%{transform:translateY(22px) scale(1.1);opacity:0}
+}
+@keyframes claimsTrails{0%,25%{opacity:1}40%{opacity:.57}56%,100%{opacity:0}}
+@keyframes claimsEmbers{
+  0%,20%{opacity:0}30%,55%{opacity:1}44%,64%{opacity:.68}
+  100%{opacity:0}
+}
+@media screen {
+  html[data-event-theme]:not([data-event-theme="christmas"]) body:not(.dashboard-presentation) .sidebar{
+    background:linear-gradient(155deg,var(--event-glow),var(--event-base) 52%,#1b3446)}
+  html[data-event-theme]:not([data-event-theme="christmas"]) .sidebar .nav-item.active{
+    box-shadow:inset 3px 0 var(--event-accent);background:#ffffff21}
+  html[data-event-theme]:not([data-event-theme="christmas"]) .topbar{
+    background:linear-gradient(110deg,var(--event-base),var(--event-glow));border-bottom:1px solid var(--event-accent)}
+  html[data-event-theme] .topbar :is(.breadcrumb,.breadcrumb>*,#auditShortcut){color:#fff}
+  html[data-event-theme] .topbar #auditShortcut:hover{background:#ffffff19}
+  html[data-event-theme]:not([data-event-theme="christmas"]) #demoPreview{background:var(--event-base);color:white;border-color:var(--event-accent)}
+  .event-campaign{display:inline-flex;align-items:center;flex:none;gap:5px;color:white;font-size:11px;font-weight:650}
+  .event-campaign svg{width:20px;height:29px}
+  html[data-event-theme="christmas"] body:not(.dashboard-presentation) .sidebar{background:linear-gradient(160deg,#245144,#12392f 62%,#193d34)}
+  html[data-event-theme="christmas"] .sidebar .nav-item.active{box-shadow:inset 3px 0 #d8b568;background:#375d76}
+  html[data-event-theme="christmas"] .topbar{background:linear-gradient(110deg,#183d34,#1f4438);border-bottom:1px solid #9d8552;padding-top:19px}
+  html[data-event-theme="christmas"] .topbar .breadcrumb,html[data-event-theme="christmas"] .topbar .breadcrumb>*{color:#edf7f1}
+  html[data-event-theme="christmas"] .topbar #auditShortcut{color:#edf7f1}
+  html[data-event-theme="christmas"] .topbar #auditShortcut:hover{background:#ffffff19}
+  html[data-event-theme="christmas"] #demoPreview {background:#255042;color:#fff8e4;border-color:#d5af64}
+  html[data-event-theme="christmas"] #demoPreview:hover {background:#34694f}
+  body:not(.dashboard-presentation):not(.profile-page-open):not(.team-denied):not(.team-session-pending):is([data-active-view="overview"],:not([data-active-view]),[data-event-preview]) .holiday-banner{
+    display:flex;align-items:center;position:relative;isolation:isolate;padding:18px 260px 18px 26px;
+    border:1px solid #a98e54;border-radius:13px;overflow:hidden;min-height:116px;margin:0 0 20px;color:white;
+    background:radial-gradient(ellipse 100% 300% at 108% 110%,var(--event-glow),var(--event-base));
+    overflow-wrap:anywhere;border-color:var(--event-accent);
+  }
+  .holiday-banner:before,.holiday-banner:after{content:"";position:absolute;z-index:-1;border:1px solid #c7a96542}
+  .holiday-banner:before{inset:5px;border-radius:8px}
+  .holiday-banner:after{height:250px;width:250px;border-radius:50%;left:-140px;top:-166px;box-shadow:0 0 0 40px #d9b56407}
+  .holiday-banner small{display:block;text-transform:uppercase;letter-spacing:.17em;font-size:10px;color:var(--event-accent);font-weight:700}
+  .holiday-banner strong{display:block;font-size:clamp(18px,1.5vw,26px);letter-spacing:-.025em;line-height:1.24;margin:6px 0}
+  .holiday-banner span{display:block;font-size:12px;color:#f4f6ed}
+  .holiday-art{position:absolute;right:3px;top:0;width:280px;height:100%;pointer-events:none}
+  #mainContent .holiday-banner+.claims-birthday{margin-top:-10px;min-height:100px}
+  .claims-birthday .holiday-art{max-height:140px;top:50%;transform:translateY(-50%)}
+  body:not(.dashboard-presentation):not(.team-denied):not(.team-session-pending) .holiday-overlay{
+    display:block;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:38;user-select:none;
+  }
+  .holiday-lights{display:flex;height:22px}
+  .holiday-lights span{flex:1;position:relative}
+  .holiday-lights svg{width:100%;height:100%;opacity:.76}
+  .holiday-lights i{position:absolute;top:10px;left:25%;width:6px;height:8px;border-radius:3px 3px 6px 6px;background:currentColor;color:#fbdb87;box-shadow:0 -2px #537064,0 0 7px currentColor;opacity:.84}
+  .holiday-lights i+i{left:75%;color:#efa19b}
+  .holiday-lights span:nth-child(2n) i{color:#bcdfb8}
+  .holiday-lights span:nth-child(2n) i+i{color:#ffd685}
+  @media (prefers-reduced-motion:no-preference){
+    .holiday-lights i{animation:claimsTwinkle 2.6s ease-in-out infinite}
+    .holiday-lights i+i{animation-delay:-1.3s}
+    .holiday-lights span:nth-child(3n+2) i{animation-delay:-.45s}
+    .holiday-lights span:nth-child(3n+2) i+i{animation-delay:-1.75s}
+    .holiday-lights span:nth-child(3n) i{animation-delay:-.9s}
+    .holiday-lights span:nth-child(3n) i+i{animation-delay:-2.2s}
+  }
+  @keyframes claimsTwinkle{
+    0%,12%,100%{opacity:.23;box-shadow:0 -2px #537064,0 0 0 currentColor,0 0 0 currentColor}
+    46%,66%{opacity:1;box-shadow:0 -2px #537064,0 0 6px 2px currentColor,0 0 14px 2px currentColor}
+  }
+  .holiday-overlay>i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:white;opacity:.32;animation:claimsSnow linear infinite}
+  .holiday-overlay>i:nth-of-type(3n){width:7px;height:7px;opacity:.24;background:repeating-conic-gradient(#fff 0 14deg,transparent 14deg 60deg)}
+  @keyframes claimsSnow{from{transform:translate(0,0)}to{transform:translate(-36px,105vh)}}
+  html[data-event-theme="christmas"] :is(.event-avatar,#profileAvatar){position:relative;overflow:visible}
+  html[data-event-theme="christmas"] :is(.event-avatar,#profileAvatar)::after{
+    content:"";position:absolute;width:122%;height:80%;left:-9%;bottom:66%;pointer-events:none;
+    background:center bottom/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 44'%3E%3Cpath fill='%23bd2036' d='M6 34 Q30-23 60 22L65 34L52 28L47 20L53 31Z'/%3E%3Cpath fill='%23ec4051' d='M6 34Q29-17 53 13Q43 11 45 27Z'/%3E%3Cpath d='M15 23 Q30 3 44 8' stroke='%23ff8291' stroke-width='3' fill='none'/%3E%3Cpath d='M6 37Q26 17 52 32' stroke='%23f4f7f8' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='61' cy='33' r='8' fill='%23fff'/%3E%3C/svg%3E");
+  }
+}
+@media(max-width:1040px){.event-campaign span{display:none}}
+@media(max-width:700px){
+  body #mainContent .holiday-banner{padding:16px 96px 16px 16px;min-height:100px}
+  .holiday-art{width:155px;right:-49px;top:auto;bottom:0;height:auto}
+  #mainContent .claims-birthday .holiday-art,html:not([data-event-theme="christmas"]) #mainContent .holiday-art{width:106px;right:-9px;top:50%;transform:translateY(-50%);bottom:auto}
+  .holiday-banner span{font-size:11px}
+  .holiday-lights span:nth-child(even),.holiday-overlay>i:nth-child(even){display:none}
+}
+@media screen and (max-width:760px){
+  .sidebar .sidebar-status:has(#settingsNav:not([hidden])){display:flex;gap:8px;padding:5px 0}
+  .sidebar .sidebar-status:has(#settingsNav:not([hidden]))>:not(.sidebar-admin-link){display:none}
+  .sidebar .sidebar-status>.sidebar-admin-link{width:auto;flex:1;margin:0;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.holiday-overlay>i{animation:none;display:none}}
+@media print{#demoPreview,.holiday-banner,.holiday-overlay,.event-campaign{display:none!important}}
